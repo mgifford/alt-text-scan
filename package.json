@@ -15,14 +15,14 @@
     "node": ">=20"
   },
   "dependencies": {
-    "@accesslint/core": "^0.8.7",
-    "@axe-core/playwright": "^4.11.1",
-    "@qualweb/act-rules": "^0.7.6",
-    "@qualweb/core": "^0.8.13",
-    "@siteimprove/alfa-cli": "^0.81.3",
-    "@siteimprove/alfa-formatter-earl": "^0.81.3",
-    "@siteimprove/alfa-formatter-json": "^0.81.3",
-    "accessibility-checker": "^4.0.34",
+    "@accesslint/core": "^0.21.0",
+    "@axe-core/playwright": "^4.14.1",
+    "@qualweb/act-rules": "^0.8.6",
+    "@qualweb/core": "^0.10.0",
+    "@siteimprove/alfa-cli": "^0.84.5",
+    "@siteimprove/alfa-formatter-earl": "^0.84.5",
+    "@siteimprove/alfa-formatter-json": "^0.84.5",
+    "accessibility-checker": "^4.0.36",
     "playwright": "^1.66.1"
   }
 }
