@@ -482,6 +482,11 @@ function generateReportsPage({
     a:hover {
       text-decoration: underline;
     }
+
+    /* Links inside a sentence need more than color to stand out (WCAG 1.4.1) */
+    .section-note a {
+      text-decoration: underline;
+    }
     
     .badge {
       display: inline-block;
