@@ -248,7 +248,7 @@ jobs:
         id: a11y-scanner
         if: ${{ steps.setup.outputs.has_token == 'true' }}
         continue-on-error: true
-        uses: github/accessibility-scanner@v2
+        uses: github/accessibility-scanner@v3
         with:
           urls: ${{ steps.setup.outputs.url }}
           repository: ${{ github.repository }}
