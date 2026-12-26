@@ -585,6 +585,7 @@ function generateReportsPage({
         padding: 0.5rem 0.25rem;
         border-bottom: 1px solid #eaecef;
         font-size: 0.875rem;
+        overflow-wrap: anywhere;
       }
       
       td:last-child {
@@ -598,6 +599,10 @@ function generateReportsPage({
         color: #57606a;
         flex-shrink: 0;
         font-size: 0.8125rem;
+      }
+      
+      td[data-label="Results"] {
+        flex-wrap: wrap;
       }
       
       .links {
