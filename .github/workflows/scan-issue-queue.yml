@@ -47,7 +47,7 @@ jobs:
     steps:
       - name: Fetch open SCAN issues
         id: fetch-issues
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         env:
           REQUESTED_ISSUE_NUMBER: ${{ github.event.inputs.issue_number || '' }}
         with:
@@ -79,7 +79,7 @@ jobs:
           result-encoding: json
 
       - name: Ensure required labels exist
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         with:
           script: |
             const owner = context.repo.owner;
@@ -101,7 +101,7 @@ jobs:
 
       - name: Mark queued issues as active
         if: steps.fetch-issues.outputs.result != '[]'
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         with:
           script: |
             const issueNumbers = ${{ steps.fetch-issues.outputs.result }};
@@ -178,7 +178,7 @@ jobs:
       # - MAX_SITEMAP_CHILDREN: Max child sitemaps to fetch from a sitemap index (default: 50)
 
       - name: Scan issue
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         env:
           ISSUE_NUMBER: ${{ matrix.issue_number }}
         with:

@@ -49,7 +49,7 @@ jobs:
 
       - name: Determine issues to analyse
         id: select-issues
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         with:
           script: |
             const manualIssueNumber = Number(process.env.MANUAL_ISSUE_NUMBER) || null;
@@ -83,7 +83,7 @@ jobs:
 
       - name: Analyse trends and post comments
         if: steps.select-issues.outputs.issue_numbers != '[]'
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         with:
           script: |
             const { spawnSync } = require('child_process');
