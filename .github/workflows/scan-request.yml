@@ -24,7 +24,7 @@ jobs:
       - name: Acknowledge scan request
         id: acknowledge_scan
         if: github.event_name == 'issues'
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         env:
           ISSUE_ACTION: ${{ github.event.action }}
           ISSUE_TITLE: ${{ github.event.issue.title }}
@@ -93,7 +93,7 @@ jobs:
               labels: ['scan-pending']
             });
       - name: Trigger queue worker
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         env:
           ISSUE_NUMBER: ${{ github.event.issue.number }}
           ISSUE_ACTION: ${{ github.event.action }}
@@ -115,7 +115,7 @@ jobs:
 
       - name: Comment queue dispatch failure
         if: failure()
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         env:
           ISSUE_TITLE: ${{ github.event.issue.title }}
           RUN_URL: https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}

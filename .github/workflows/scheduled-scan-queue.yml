@@ -282,7 +282,7 @@ jobs:
 
       - name: Comment latest run on each timed issue
         if: ${{ steps.due.outputs.due_count != '0' }}
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         with:
           script: |
             const fs = require('fs');
@@ -370,7 +370,7 @@ jobs:
 
       - name: Comment on blocked timed issues
         if: ${{ steps.due.outputs.due_count != '0' }}
-        uses: actions/github-script@v8
+        uses: actions/github-script@v9
         with:
           script: |
             const fs = require('fs');
