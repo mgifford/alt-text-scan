@@ -550,6 +550,11 @@ function generateReportsPage({
       }
       
       thead {
+        display: block;
+      }
+      
+      /* Column headings without a sort button stay available to screen readers only */
+      thead th:not(:has(.sort-btn)) {
         position: absolute;
         width: 1px;
         height: 1px;
@@ -576,6 +581,35 @@ function generateReportsPage({
       
       tr:hover {
         background-color: initial;
+      }
+      
+      thead tr {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+        border: none;
+        padding: 0;
+      }
+      
+      thead tr::before {
+        content: "Sort by";
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #57606a;
+      }
+      
+      th {
+        padding: 0;
+        border: none;
+        background-color: transparent;
+      }
+      
+      thead .sort-btn {
+        padding: 0.375rem 0.625rem;
+        border: 1px solid #6e7781;
+        border-radius: 6px;
+        font-size: 0.875rem;
       }
       
       td {
