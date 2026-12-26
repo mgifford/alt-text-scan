@@ -69,6 +69,9 @@ jobs:
           import { writeFileSync } from 'node:fs';
 
           const pagesUrl = process.env.PAGES_URL;
+          // List at least two pages: a single URL is treated as a request to discover
+          // pages, which run-scan.mjs does not do, so nothing would be scanned.
+          const pages = ['', 'reports.html', 'legacy-reports.html'].map((page) => pagesUrl + page);
           const event = {
             issue: {
               number: parseInt(process.env.GITHUB_RUN_NUMBER, 10),
@@ -76,12 +79,12 @@ jobs:
               title: 'SCAN: AXE GitHub Pages accessibility check',
               created_at: new Date().toISOString(),
               user: { login: 'github-actions[bot]' },
-              body: `Engine: axe\n\n${pagesUrl}`
+              body: `Engine: axe\n\n${pages.join('\n')}`
             }
           };
 
           writeFileSync('.tmp/issue-event.json', JSON.stringify(event), 'utf8');
-          console.error(`[INFO] Scan event written for URL: ${pagesUrl}`);
+          console.error(`[INFO] Scan event written for URLs: ${pages.join(', ')}`);
           NODE
         env:
           PAGES_URL: ${{ steps.pages-url.outputs.url }}
@@ -91,6 +94,15 @@ jobs:
         run: |
           mkdir -p .scan-output
           node scanner/run-scan.mjs .tmp/issue-event.json .scan-output > .scan-output/meta.json
+
+          # Pages that fail to load still appear in the results, so count only clean axe runs.
+          SCANNED=$(jq '[.results[] | select(.axe.error == null)] | length' .scan-output/report.json)
+          echo "Pages scanned without errors: $SCANNED"
+          if [ "$SCANNED" -eq 0 ]; then
+            echo "::error::No pages were scanned, so there are no accessibility results."
+            exit 1
+          fi
+          echo "scanned=$SCANNED" >> "$GITHUB_OUTPUT"
         env:
           FETCH_TIMEOUT_MS: "30000"
           PER_URL_TIMEOUT_MS: "90000"
@@ -192,7 +204,7 @@ jobs:
 
           echo "## GitHub Pages Accessibility Scan Complete" >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
-          echo "**Scanned:** $PAGES_URL" >> "$GITHUB_STEP_SUMMARY"
+          echo "**Scanned:** ${{ steps.scan.outputs.scanned }} of 3 pages at $PAGES_URL" >> "$GITHUB_STEP_SUMMARY"
           echo "**Engine:** axe-core" >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
           echo "### Reports" >> "$GITHUB_STEP_SUMMARY"
